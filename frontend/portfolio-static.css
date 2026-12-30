@@ -2012,3 +2012,49 @@ body {
     justify-self: end;
   }
 }
+
+@media (min-width: 701px) {
+  .portfolio-header {
+    max-width: none;
+    padding-left: clamp(28px, 5.7vw, 110px);
+    padding-right: clamp(28px, 5.7vw, 110px);
+    width: 100%;
+  }
+
+  .portfolio-hero {
+    max-width: none;
+    min-height: calc(100svh - 68px);
+    padding-left: clamp(36px, 8vw, 154px);
+    padding-right: clamp(36px, 8vw, 154px);
+    width: 100%;
+  }
+
+  .hero-overline,
+  .scroll-down {
+    left: clamp(36px, 8vw, 154px);
+  }
+
+  .hero-scroll-marker {
+    right: clamp(36px, 8vw, 154px);
+  }
+
+  .portrait-placeholder:not(.compact),
+  .portrait-image:not(.compact) {
+    right: clamp(36px, 8vw, 154px);
+  }
+
+  .what-i-do {
+    max-width: none;
+    padding-left: clamp(36px, 8vw, 154px);
+    padding-right: clamp(36px, 8vw, 154px);
+    width: 100%;
+  }
+
+  .content-wrap,
+  .portfolio-footer {
+    max-width: none;
+    padding-left: clamp(36px, 8vw, 154px);
+    padding-right: clamp(36px, 8vw, 154px);
+    width: 100%;
+  }
+}
