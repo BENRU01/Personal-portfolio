@@ -2182,6 +2182,129 @@ body {
   }
 }
 
+.mobile-menu-toggle {
+  align-items: center;
+  background: #171819;
+  border: 1px solid #ffffff2b;
+  border-radius: 8px;
+  color: var(--portfolio-white);
+  cursor: pointer;
+  display: none;
+  height: 39px;
+  justify-content: center;
+  padding: 0;
+  width: 39px;
+}
+
+.mobile-menu-toggle:focus-visible,
+.mobile-nav-drawer a:focus-visible {
+  outline: 2px solid var(--portfolio-accent);
+  outline-offset: 3px;
+}
+
+.mobile-nav-backdrop {
+  background: #000b;
+  inset: 0;
+  position: fixed;
+  z-index: 50;
+}
+
+.mobile-nav-drawer {
+  animation: mobile-drawer-in .2s ease-out;
+  background: #111213;
+  border-left: 1px solid #ffffff1a;
+  bottom: 0;
+  box-shadow: -20px 0 60px #0008;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  padding: 26px 22px 28px;
+  position: absolute;
+  right: 0;
+  top: 60px;
+  width: min(84vw, 340px);
+}
+
+.mobile-nav-title {
+  color: #a6a6aa;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  margin: 0 0 14px;
+  text-transform: uppercase;
+}
+
+.mobile-nav-drawer > a:not(.mobile-nav-resume) {
+  align-items: center;
+  border-bottom: 1px solid #ffffff12;
+  color: var(--portfolio-white);
+  display: flex;
+  font-size: 16px;
+  justify-content: space-between;
+  min-height: 52px;
+}
+
+.mobile-nav-drawer > a:not(.mobile-nav-resume) svg {
+  color: var(--portfolio-accent);
+}
+
+.mobile-nav-resume {
+  align-self: flex-start;
+  margin-top: 22px;
+}
+
+.portfolio-header.menu-open {
+  background: #0a0a0b;
+  position: sticky;
+  z-index: 60;
+}
+
+@keyframes mobile-drawer-in {
+  from { opacity: .5; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 700px) {
+  .portfolio-header {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+
+  .portfolio-header .resume-button {
+    grid-column: 3;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+    grid-column: 4;
+  }
+}
+
+@media (max-width: 480px) {
+  .portfolio-header .resume-button {
+    min-height: 35px;
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .mobile-menu-toggle {
+    height: 35px;
+    width: 35px;
+  }
+
+  .mobile-nav-drawer {
+    padding-left: 18px;
+    padding-right: 18px;
+    width: min(88vw, 340px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav-drawer {
+    animation: none;
+  }
+}
+
 @media (max-width: 360px) {
   .portfolio-header {
     padding-left: 12px;

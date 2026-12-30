@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import {
   ArrowDown, ArrowUpRight, BadgeCheck, Code2, Download, Facebook, Github,
   GraduationCap, Linkedin, Mail, MapPin, Palette, Phone,
-  Play, Sparkles, X,
+  Menu, Play, Sparkles, X,
 } from 'lucide-react';
 import { portfolioData } from './portfolioData.js';
 import './tailwind.css';
@@ -29,19 +29,80 @@ function MonitorIcon(props) {
 }
 
 function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef(null);
+  const drawer = useRef(null);
   const links = [
     ['Home', 'home'], ['About', 'about'], ['Skills', 'skills'],
     ['Projects', 'projects'], ['Experience', 'experience'],
     ['Certificates', 'certificates'], ['Contact', 'contact'],
   ];
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        return;
+      }
+      if (event.key !== 'Tab') return;
+
+      const focusable = drawer.current?.querySelectorAll('a[href], button:not([disabled])');
+      if (!focusable?.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', handleKeyDown);
+    drawer.current?.querySelector('a')?.focus();
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+      menuButton.current?.focus();
+    };
+  }, [menuOpen]);
+
   return (
-    <header className="portfolio-header">
-      <a className="portfolio-logo" href="#home" aria-label="Niben Tadiaque home">NT<span>.</span></a>
-      <nav className="portfolio-nav" aria-label="Main navigation">
-        {links.map(([label, id]) => <a key={id} href={'#' + id}>{label}</a>)}
-      </nav>
-      <a className="resume-button" href="#resume">Resume <ArrowUpRight size={14} /></a>
-    </header>
+    <>
+      <header className={menuOpen ? 'portfolio-header menu-open' : 'portfolio-header'}>
+        <a className="portfolio-logo" href="#home" aria-label="Niben Tadiaque home">NT<span>.</span></a>
+        <nav className="portfolio-nav" aria-label="Main navigation">
+          {links.map(([label, id]) => <a key={id} href={'#' + id}>{label}</a>)}
+        </nav>
+        <a className="resume-button" href="#resume">Resume <ArrowUpRight size={14} /></a>
+        <button
+          ref={menuButton}
+          className="mobile-menu-toggle"
+          type="button"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </header>
+      {menuOpen && (
+        <div className="mobile-nav-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setMenuOpen(false); }}>
+          <nav ref={drawer} className="mobile-nav-drawer" id="mobile-navigation" aria-label="Mobile navigation" role="dialog" aria-modal="true">
+            <p className="mobile-nav-title" id="mobile-nav-title">Explore</p>
+            {links.map(([label, id]) => <a key={id} href={'#' + id} onClick={() => setMenuOpen(false)}>{label}<ArrowUpRight size={16} /></a>)}
+            <a className="button-primary mobile-nav-resume" href="#resume" onClick={() => setMenuOpen(false)}>View resume <ArrowUpRight size={15} /></a>
+          </nav>
+        </div>
+      )}
+    </>
   );
 }
 
