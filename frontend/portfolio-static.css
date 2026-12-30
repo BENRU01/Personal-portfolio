@@ -2221,3 +2221,103 @@ body {
     width: calc(100% - 28px);
   }
 }
+
+@media (max-width: 900px) {
+  .portfolio-hero {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    min-height: calc(100svh - 60px);
+    padding-top: 96px;
+  }
+
+  .portrait-placeholder:not(.compact),
+  .portrait-image:not(.compact) {
+    align-self: flex-end;
+    aspect-ratio: 7 / 10;
+    bottom: auto;
+    height: auto;
+    opacity: 1;
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    width: clamp(118px, 22vw, 176px);
+  }
+
+  .portrait-placeholder:not(.compact) .portrait-orbit.orbit-two {
+    transform: translateX(-50%) rotate(-26deg) scaleX(.55);
+  }
+
+  .portrait-placeholder:not(.compact) .portrait-orbit {
+    height: clamp(118px, 22vw, 176px);
+    left: 50%;
+    top: 8px;
+    transform: translateX(-50%) rotate(27deg) scaleX(.55);
+    width: clamp(118px, 22vw, 176px);
+  }
+
+  .portrait-placeholder:not(.compact) .portrait-shape {
+    bottom: -55px;
+    height: 140px;
+    left: calc(50% - 50px);
+    width: 100px;
+  }
+
+  .portrait-placeholder:not(.compact) .portrait-shape::before {
+    height: 68px;
+    left: 18px;
+    top: -58px;
+    width: 64px;
+  }
+
+  .portrait-placeholder:not(.compact) .portrait-initials {
+    font-size: clamp(18px, 3vw, 27px);
+    left: 12px;
+    top: 10px;
+  }
+
+  .portrait-placeholder:not(.compact) .portrait-caption {
+    display: none;
+  }
+
+  .hero-content {
+    margin-top: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .portfolio-hero h1 {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 480px) {
+  .portfolio-hero {
+    gap: 14px;
+    padding-top: 88px;
+  }
+
+  .portrait-placeholder:not(.compact),
+  .portrait-image:not(.compact) {
+    width: clamp(100px, 30vw, 138px);
+  }
+
+  .portrait-placeholder:not(.compact) .portrait-orbit {
+    height: clamp(100px, 30vw, 138px);
+    width: clamp(100px, 30vw, 138px);
+  }
+
+  .portrait-placeholder:not(.compact) .portrait-orbit.orbit-two {
+    transform: translateX(-50%) rotate(-26deg) scaleX(.55);
+  }
+
+  .portrait-placeholder:not(.compact) .portrait-shape {
+    bottom: -55px;
+    height: 140px;
+  }
+
+  .portfolio-hero h1 {
+    font-size: clamp(44px, 15vw, 70px);
+  }
+}
